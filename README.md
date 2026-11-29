@@ -41,6 +41,19 @@ Search places, get driving, cycling, walking and public transport directions, fo
 - A tab for each kind of transport that stops there (train, metro, tram, bus, ferry).
 - Refreshes every 30 seconds while the card is open.
 
+## Web version
+
+`web/` holds a web version of the app with the same design and features, built with TypeScript, [Preact](https://preactjs.com) and [MapLibre GL JS](https://maplibre.org). It talks to the same services straight from the browser, so it needs no server of its own: the build is a folder of static files that can be hosted anywhere, such as GitHub Pages.
+
+```sh
+cd web
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # web/dist/
+```
+
+What the browser can't do: offline maps and offline directions (BRouter runs on the phone only), navigation in the background or in a picture-in-picture window, and the phone's wallpaper colours (it uses the app's own green). Location needs a secure page (HTTPS, or localhost). The icons are Material Symbols, and only the ones the code names are built in (see `web/scripts/icons.ts`).
+
 ## Install
 
 GitHub Actions builds a signed APK on every push to `main` and publishes it under [**Releases**](../../releases) as `material-maps.apk`. Open the latest release on your phone and install it. You need to allow "install unknown apps" for your browser once.
